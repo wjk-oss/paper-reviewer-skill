@@ -6,6 +6,10 @@ projects/*
 *.pdf
 refs/
 **/refs/
+# Zotero 本地库与全文缓存（版权文本，不入库）
+zotero.sqlite*
+.zotero-ft-cache
+**/.zotero-ft-cache
 
 # ---- Python ----
 __pycache__/

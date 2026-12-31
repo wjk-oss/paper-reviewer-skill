@@ -1,0 +1,306 @@
+# 12 维抽取 —— zhao2026（Engineering Applications of Artificial Intelligence 167 (2026) 113771）
+# 只存「怎么写」；它主张什么见 meta.yaml.claims。
+# 锚：loc.quote = 原文连续原句（5–12 词，逐字）；结构类观察用 loc.note。
+paper: zhao2026
+schema: extract-12d/v0.1
+extracted_at: "2026-12-31"
+extractor: paper-reviewer
+evidence_scope: "Zotero 全文缓存（.zotero-ft-cache）：摘要 / 正文 / 图表题注 / 结论 / 后置声明；版式（booktabs、加粗）不可判"
+
+items:
+  - id: Z26-01
+    dim: 1
+    pattern_key: title.modifier-first-noun-phrase
+    technique: "标题：把卖点（Connectivity-aware）放最前，再接 三维 + 对象 + 任务；10 词，无 novel"
+    loc: {sec: "title", quote: "Connectivity-aware three-dimensional fracture segmentation method for core computed tomography images"}
+    grade: "✓"
+    why: "形容词放在最前就是给审稿人的第一句主张：别人没做的正是『保连通』"
+    when_not: "卖点是数据或评估而非机制时，别把形容词顶到最前，会显得只是命名"
+
+  - id: Z26-02
+    dim: 2
+    pattern_key: abstract.gap-then-address
+    technique: "摘要：两条 However/Furthermore 缺口后，To address the above problems 一句转折接方法；同组三篇同构"
+    loc: {sec: "abstract", quote: "To address the above problems, a novel fracture segmentation method"}
+    grade: "✓"
+    why: "转折句是摘要里唯一承上启下的位置；缺它，读者会以为你在直接报方法"
+    when_not: "本句里的 novel 是 zlab 明令的虚词；转写时把 novel 换成具体机制（如 connectivity-aware）"
+
+  - id: Z26-03
+    dim: 2
+    pattern_key: abstract.sequence-enum
+    technique: "摘要：Firstly… Then… Subsequently… Finally… 四个序数词把四个模块串成一条流水线"
+    loc: {sec: "abstract", quote: "Firstly, we introduced a 3D multi-layer Transformer"}
+    grade: "✓"
+    why: "模块多时，序数词是唯一能让审稿人数清『你有几个模块』的写法"
+    when_not: "模块是并列关系（可任意顺序）时别用先后序数词，改用『由三部分组成』"
+
+  - id: Z26-04
+    dim: 2
+    pattern_key: pitfall.abstract-no-numbers
+    technique: "避坑：摘要只有 superiority，没有指标名、没有数值（9 句里 6 个数字全是 3D/2D）"
+    loc: {sec: "abstract", quote: "the experiment results demonstrate the superiority of our method"}
+    grade: "✓"
+    why: "superiority 没有数字支撑，审稿人必须回表里找；找不到就按『夸大』处理"
+    when_not: "你有 Dice/MCC/CI 三个指标的数字时，摘要必须给至少一组"
+
+  - id: Z26-05
+    dim: 3
+    pattern_key: intro.importance-opening
+    technique: "引言首句：研究对象 + 两个学科（地质 / 石油）+ 带引用，不写『随着…的发展』"
+    loc: {sec: "intro", quote: "The study of fracture structures carries significant importance"}
+    grade: "✓"
+    why: "开门就点对象与学科归属，读者立刻知道这篇投给谁看"
+    when_not: "跨学科读者为主时，首句要给对象是什么，而不是只给重要性"
+
+  - id: Z26-06
+    dim: 3
+    pattern_key: intro.taxonomy-then-critique
+    technique: "引言第 2 段：把现有方法分成四族（阈值 / 区域生长 / 混合 / 深度学习），再逐族给『能做但…』"
+    loc: {sec: "intro", quote: "Currently, the fracture segmentation methods mainly include thresholding"}
+    grade: "✓"
+    why: "分类 + 逐族批评，既证明你读全了，也让每条缺口都有出处"
+    when_not: "某族只有一两篇时别硬凑成一族；合到相邻族并注明代表工作"
+
+  - id: Z26-07
+    dim: 4
+    pattern_key: gap.multi-gap-parallel
+    technique: "缺口两条并列：岩性非均质 → 阈值法分不清模糊边界；拓扑复杂 → 逐片法抓不到连通性"
+    loc: {sec: "abstract", quote: "However, the heterogeneity within the rocks makes it difficult for threshold-based methods"}
+    grade: "✓"
+    why: "两条缺口各对一组模块（3D 分支 / 2D 分支），读者能顺着缺口读方法"
+    when_not: "缺口写了后文没有对应处方时，多一条就是多一个把柄"
+
+  - id: Z26-08
+    dim: 5
+    pattern_key: contribution.summary-sentence-enum
+    technique: "贡献：一句 The contribution of this work can be summarized as follows + (a)(b)(c) 编号"
+    loc: {sec: "intro", quote: "The contribution of this work can be summarized as follows"}
+    grade: "✓"
+    why: "引导句 + 编号使贡献可被逐条引用（审稿意见里常写『贡献 (b) 不成立』）"
+    when_not: "贡献只有一条时不要编号；改成一段话更自然"
+
+  - id: Z26-09
+    dim: 5
+    pattern_key: contribution.named-module-headline
+    technique: "每条贡献以『模块名 + 冒号』起头：(a) Introduction of a 3D Multi-Layer Transformer Network: …"
+    loc: {sec: "intro", quote: "(a) Introduction of a 3D Multi-Layer Transformer Network"}
+    grade: "✓"
+    why: "贡献与模块一一对应，读者读完贡献列表就等于拿到方法目录"
+    when_not: "模块名是自造缩写且业界不认时，先写全称再给缩写，不要只给代号"
+
+  - id: Z26-10
+    dim: 5
+    pattern_key: contribution.last-is-compare-claim
+    technique: "贡献最后一条写『对比 SOTA + 证明优越』；与同组 ESWA 2025 同句模板"
+    loc: {sec: "intro", quote: "We compared our method with other state-of-the-art (SOTA) segmentation methods"}
+    grade: "✓"
+    why: "把评估也算作贡献，等于声明『我的对比是设计过的』"
+    when_not: "只跟一两个基线比时，别把这条写成贡献，放到实验节说明即可"
+
+  - id: Z26-11
+    dim: 6
+    pattern_key: structure.no-related-work
+    technique: "结构：不设 Related work 节，四族综述压进引言第 2–3 段（与 Zhao 2022 同做法）"
+    loc: {sec: "headings", note: "章节：1 Introduction → 2 Materials and methods（2.1 数据采集 / 2.2 网络 / 2.3 损失）→ 3 Experiments → 4 Conclusion；无 Related work 节"}
+    grade: "✓"
+    why: "省下 400–600 词给实验；Elsevier 研究论文常见此写法"
+    when_not: "相关工作跨多个领域（需要多节展开）时，压进引言会读成一锅粥"
+
+  - id: Z26-12
+    dim: 7
+    pattern_key: method.challenge-restate-opening
+    technique: "方法节开头把两条缺口原话再点一遍（connectivity / inter-layer consistency → two challenges）"
+    loc: {sec: "method 2.2", quote: "are two challenges, when analyzing 3D rock core CT images"}
+    grade: "✓"
+    why: "方法节把缺口复述一次，读者不必翻回摘要对账"
+    when_not: "方法节本身很短时，复述会变成重复；可用一句『to handle the two challenges above』带过"
+
+  - id: Z26-13
+    dim: 8
+    pattern_key: experiment.opening-self-declare
+    technique: "实验节首句：目的 + 数据 + 对比；与 ESWA 2025 的近同构句"
+    loc: {sec: "experiment", quote: "In this section, to evaluate the efficiency of our proposed method"}
+    grade: "✓"
+    why: "同一句式在三篇里复用，读者进实验节就知道该看什么"
+    when_not: "实验节很短时，这句可并入第一个小节的表前说明"
+
+  - id: Z26-14
+    dim: 8
+    pattern_key: data.public-repository-with-scanner
+    technique: "数据集三件套：公开仓库（Digital Rocks）/ 扫描仪型号 / 体素尺寸，逐样本给全（含 X 射线功率、铜滤片厚度）"
+    loc: {sec: "method 2.1", quote: "came from an open-source project on the Digital Rocks website"}
+    grade: "✓"
+    why: "把扫描条件给到功率与滤片厚度这一级，别人才能判断你的噪声水平"
+    when_not: "数据来自商业库、条件不可披露时，至少给设备型号与体素尺寸"
+
+  - id: Z26-15
+    dim: 8
+    pattern_key: data.voxel-size-reported
+    technique: "体素尺寸紧跟分辨率写（the resolution (voxel size) was approximately 65 μm）"
+    loc: {sec: "method 2.1", quote: "the resolution (voxel size) was approximately 65 μm"}
+    grade: "✓"
+    why: "体素尺寸是数字岩心类论文的硬参数；不写，物理结论无从比较"
+    when_not: "做的是 2D 切片分析（无 3D 体素）时，写像素尺寸并注明「非等方」即可"
+
+  - id: Z26-16
+    dim: 8
+    pattern_key: metric.justify-by-class-imbalance
+    technique: "指标选择给理由：背景像素占绝对多数 → 用 Dice + MCC 而非 Accuracy"
+    loc: {sec: "experiment 3.2", quote: "the background class is dominant, and the target breaks are small"}
+    grade: "✓"
+    why: "先讲数据分布再选指标，审稿人不会问『为什么不用 mIoU』"
+    when_not: "类别均衡或指标是领域惯例时，不必额外辩护，写出定义即可"
+
+  - id: Z26-17
+    dim: 8
+    pattern_key: metric.self-defined-category
+    technique: "自定评估维度：把评价拆成『精度』与『连续性』两类，后者的连通性指标（CI）是自己定义的"
+    loc: {sec: "experiment 3.2", quote: "we have defined two categories of fracture detection evaluation metrics"}
+    grade: "✓"
+    why: "把结构连通性变成可算的指标，是把『我要保拓扑』的卖点落成数字的关键"
+    when_not: "自定指标必须给公式、参数与效度证据（与物理量或专家标注对齐），否则会被质疑自说自话"
+
+  - id: Z26-18
+    dim: 8
+    pattern_key: experiment.significance-test
+    technique: "与基线比较附 p 值（p < 0.001 / p = 0.005），把『高一点』写成『显著高』"
+    loc: {sec: "experiment 3.3", quote: "p-values (p < 0.001), indicating statistically significant differences"}
+    grade: "✓"
+    why: "差异是否显著是审稿人的标准问题；提前给 p 值省一轮返修"
+    when_not: "只跑了一两个样本（无法算分布）时，别硬报 p 值；改报重复实验的均值±标准差"
+
+  - id: Z26-19
+    dim: 8
+    pattern_key: experiment.ablation-isolate-components
+    technique: "消融先声明要拆哪几块（(1) 3D Transformer (2) 2D 分支 (3) 多尺度融合 (4) 连通性损失）"
+    loc: {sec: "experiment 3.4", quote: "we conducted a set of ablation experiments that isolate the effects"}
+    grade: "✓"
+    why: "消融前先列清单，读者知道每个模块都会被检验，等于提前回应『缺消融』"
+    when_not: "模块 >5 个时列全清单会让表失控；改『留一消融 + 只列关键三块』"
+
+  - id: Z26-20
+    dim: 8
+    pattern_key: experiment.hyperparameter-sensitivity
+    technique: "超参敏感性单独成节，交代组合设计与最佳取值（Transformer 层数 × GBDT 迭代数）"
+    loc: {sec: "experiment 3.3.3", quote: "to investigate the impact of hyperparameter sensitivity"}
+    grade: "✓"
+    why: "把调参过程写成实验，审稿人不会再问『这参数是拍脑袋定的吗』"
+    when_not: "参数由数据规模公式确定时，给公式即可，不必做网格"
+
+  - id: Z26-21
+    dim: 8
+    pattern_key: validation.flow-simulation-permeability
+    technique: "物性验收：分割结果送 Avizo 做渗流模拟，比流线图与绝对渗透率（含样本对比图）"
+    loc: {sec: "experiment 3.3", quote: "we conducted seepage simulation experiments and analysis"}
+    grade: "✓"
+    why: "连通性的价值只能由流动证实；图像指标（Dice）看不出连通断裂"
+    when_not: "分割对象不是裂缝/孔隙（如矿物相）时，换对应物理量，别硬套渗透率"
+
+  - id: Z26-22
+    dim: 8
+    pattern_key: results.failure-mode-per-baseline
+    technique: "定性对比逐个基线点失败形态并归因（Hessian 法只抓大缝、噪声被误判——二阶导对噪声敏感）"
+    loc: {sec: "experiment 3.3", quote: "which only captures fractures with large openings"}
+    grade: "✓"
+    why: "点出对手『为什么失败』而不是只说『我们更好』，审稿人会觉得你想清楚了"
+    when_not: "归因没有证据（没做噪声实验）时，别替对手编原因；只描述现象"
+
+  - id: Z26-23
+    dim: 10
+    pattern_key: conclusion.importance-restate-opening
+    technique: "结论首句复述任务重要性（与 ESWA 2025 几乎同句），再回顾做法与结果"
+    loc: {sec: "conclusion", quote: "Fracture segmentation in 3D CT images is a crucial task"}
+    grade: "✓"
+    why: "只读结论的读者也能拿到上下文；同组三篇都保留这句"
+    when_not: "正文已三次强调重要性时，结论首句可直接给结果"
+
+  - id: Z26-24
+    dim: 10
+    pattern_key: conclusion.future-work
+    technique: "未来工作写到具体方法名与目的（半监督 + 对比学习学低对比度特征；自适应权重调多尺度）"
+    loc: {sec: "conclusion", quote: "future work intends to adopt a semi-supervised training strategy"}
+    grade: "✓"
+    why: "具体到方法名，等于把『我没做完的部分』变成下一篇文章的路线图"
+    when_not: "不打算继续做该方向时，写太具体会被追问进展；改写成方向性一句"
+
+  - id: Z26-25
+    dim: 10
+    pattern_key: reproducibility.env-sentence
+    technique: "环境句：框架 + 卡 + Python/CUDA + batch/混合精度等训练细节，一段说全"
+    loc: {sec: "experiment 3.1", quote: "we chose the PyTorch deep learning framework to implement our model"}
+    grade: "✓"
+    why: "混合精度、warm-up 等细节写上，复现者不会在同一处卡两次"
+    when_not: "纯推理论文没有训练时，改给推理硬件与耗时"
+
+  - id: Z26-26
+    dim: 10
+    pattern_key: reproducibility.data-on-request
+    technique: "数据声明只写 Data will be made available on request.（未给代码仓）"
+    loc: {sec: "data availability", quote: "Data will be made available on request."}
+    grade: "✓"
+    why: "EAAI 接受；但若目标是 C&G，这一句等于没有合规件"
+    when_not: "投稿要求公开仓时（C&G / AGU 系），必须给 URL + 许可证 + 运行说明"
+
+  - id: Z26-27
+    dim: 10
+    pattern_key: structure.elsevier-backmatter
+    technique: "Elsevier 三件套：CRediT（含各作者角色）+ COI 声明 + Data availability（+ 致谢基金号）"
+    loc: {sec: "backmatter", quote: "The authors declare that they have no known competing financial interests"}
+    grade: "✓"
+    why: "三件套写全，技术审查不扣；也顺手把作者贡献与基金号交代清楚"
+    when_not: "会议论文不要求 CRediT 与 COI 段；额外加段反而占页数"
+
+  - id: Z26-28
+    dim: 11
+    pattern_key: highlight.acronym-module-naming
+    technique: "缩写随首次出现给全称（3D-MLT / 2D-MLT / GBDT / MSCAF），全文统一用缩写"
+    loc: {sec: "abstract", quote: "introduced a 3D multi-layer Transformer(3D-MLT) network to capture"}
+    grade: "✓"
+    why: "缩写体系是读者读方法的导航；同一套名字，摘要与正文不需要翻译"
+    when_not: "缩写超过 8–10 个别造全会记不住；只给被反复引用的核心模块缩写"
+
+  - id: Z26-29
+    dim: 11
+    pattern_key: highlight.topology-metric-ablation
+    technique: "把拓扑量（欧拉数 χ、β0/β1/β2）做进消融表，并按体素归一化后再比"
+    loc: {sec: "experiment 3.4", quote: "To quantify the topological properties of the predicted fracture networks"}
+    grade: "✓"
+    why: "Dice 相同但拓扑差的结果，只有欧拉数能区分；归一化（χ/V）避免体量偏差"
+    when_not: "拓扑无关的任务（超分、去噪）不必硬加欧拉数，改用该任务的结构指标"
+
+  - id: Z26-30
+    dim: 9
+    pattern_key: figure.overview-caption
+    technique: "总览图图注就写 The overview of the proposed Connectivity-Aware Fracture Segmentation Network（只给名，不剧透）"
+    loc: {sec: "figure 6 caption", quote: "The overview of the proposed Connectivity-Aware Fracture Segmentation Network"}
+    grade: "✓"
+    why: "结构图图注只标『这张图是什么』，让读者先看图再读说明"
+    when_not: "图里含关键结论（如消融数字）时，图注要写结论或给出处，不能只给名"
+
+  - id: Z26-31
+    dim: 9
+    pattern_key: figure.failure-case-visualization
+    technique: "用专门图展示基线的具体失败（Broken fracture surfaces in Multiscale Hessian…）"
+    loc: {sec: "figure 14 caption", quote: "Broken fracture surfaces in Multiscale Hessian segmentation results"}
+    grade: "✓"
+    why: "把『我的方法保连通、它断了』画成一张图，比三句形容词都有力"
+    when_not: "拿不出可定位的失败样例时，别用模糊的对比图，改为在正文描述"
+
+  - id: Z26-32
+    dim: 12
+    pattern_key: pitfall.typo-or-grammar-slip
+    technique: "避坑：拼写/语法滑落——maked by Luo et al. / Core CT mages(缺 p) / A novel…novel 六次"
+    loc: {sec: "method 2.1", quote: "open-source project on the Digital Rocks website, maked by Luo et al"}
+    grade: "✓"
+    why: "方法节首段的拼写错，比任何审稿意见都更伤可信度"
+    when_not: "投前跑一遍拼写与语法检查；同组三篇有两篇带此类滑落（见 ESWA 2025）"
+
+  - id: Z26-33
+    dim: 12
+    pattern_key: pitfall.copy-paste-residue
+    technique: "避坑：copy-paste 残留——全文讲 fracture，敏感性分析那句写成 crack segmentation results"
+    loc: {sec: "experiment 3.3.3", quote: "hyperparameter sensitivity on crack segmentation results"}
+    grade: "✓"
+    why: "跨文章复用段落留下的词，是『贴自己旧文』最容易被抓的证据"
+    when_not: "复用自家段落本身没问题；替换后把关键名词全局搜一遍"

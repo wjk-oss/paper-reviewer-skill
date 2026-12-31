@@ -1,0 +1,8 @@
+# 语料索引：每篇一行；tier 可多值（如同时是 T1+T2），另有一篇目录时才建 folder。
+# status: pending（未拿 PDF/未抽）| extracted（有 extract-12d.yaml）| confirmed（作者看过）
+corpus: ELSEVIER/digital-rock-ct
+updated: "2026-12-31"
+papers:
+  - {id: zhao2025, cite: "Zhao & Wang 2025, Expert Syst. Appl. 264:125857", doi: "10.1016/j.eswa.2024.125857", tiers: [T3], status: extracted, note: "无监督域适应裂缝分割；有独立 Limitations 节；10 张表"}
+  - {id: zhao2026, cite: "Zhao et al. 2026, Eng. Appl. Artif. Intell. 167:113771", doi: "10.1016/j.engappai.2026.113771", tiers: [T3], status: extracted, note: "3D 连通性裂缝分割；自定义指标 + 欧拉数拓扑消融 + p 值"}
+  - {id: fan2026, cite: "Fan et al. 2026, Comput. Mater. Sci. 272:114876", doi: "10.1016/j.commatsci.2026.114876", tiers: [T3], status: extracted, note: "潜扩散多孔介质重建；公开代码仓 + 空间隔离带 + 结构-物性单调映射"}

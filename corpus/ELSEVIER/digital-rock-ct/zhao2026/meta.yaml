@@ -1,0 +1,36 @@
+# 单篇元数据 —— tier 的唯一真相在这里（与 _index.yaml 同步）
+id: zhao2026
+title: "Connectivity-aware three-dimensional fracture segmentation method for core computed tomography images"
+authors: [Zhao X., Wang X., Niu L., Mu X., Liu X.]
+venue: "Engineering Applications of Artificial Intelligence"
+year: 2026
+volume: 167
+article: "113771"
+doi: "10.1016/j.engappai.2026.113771"
+zotero_key: AN4EFUVH          # 本地 Zotero storage 目录名（便于回查原文；不随库分发）
+
+tiers: [T3]
+tier_primary: T3
+role: "同方向 Elsevier 研究论文：3D 裂缝连通性分割（评估体系最完整：自定义指标 + 欧拉数拓扑 + p 值）"
+
+status: extracted
+access: paywalled
+pdf: null
+sha256: "4fb5992e63bed46925e5b5b6e8cef83a17e1597b3522f19ed182850bc29419fb"
+retrieved_at: "2026-12-31"
+
+why: >-
+  三篇里评估写得最满的一篇：把指标拆成「精度 + 连续性」两类并自定义 CI；消融用欧拉数（β0/β1/β2）
+  做拓扑验收；与基线比较附 p 值；再做渗流模拟。适合作「实验章该怎么写全」的对照样本。
+
+evidence_scope: >-
+  Zotero 全文缓存（.zotero-ft-cache，≈93 KB，覆盖摘要→参考文献）：摘要、正文、图表题注、结论、
+  CRediT/COI/Data availability 均可逐字核；版式（booktabs / 加粗）无法从纯文本判定 → 标 ◐/✗。
+
+links:
+  landing: "https://doi.org/10.1016/j.engappai.2026.113771"
+
+claims:
+  - "3D 多层 Transformer + 2D 多轴 Transformer（GBDT 模块）联合捕捉层间连通性"
+  - "邻域连通性损失（Neighborhood Connectivity loss）让分割结果保持裂缝拓扑连通"
+  - "多尺度上下文融合（MSCAF）融合跨维特征，在 Dice / MCC / 连续性指标上优于阈值法与深度基线"

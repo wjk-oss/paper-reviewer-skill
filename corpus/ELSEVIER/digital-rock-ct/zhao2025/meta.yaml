@@ -1,0 +1,37 @@
+# 单篇元数据 —— tier 的唯一真相在这里（与 _index.yaml 同步）
+id: zhao2025
+title: "Unsupervised domain adaptation based fracture segmentation method for core CT images"
+authors: [Zhao X., Wang X.]
+venue: "Expert Systems with Applications"
+year: 2025
+volume: 264
+article: "125857"
+doi: "10.1016/j.eswa.2024.125857"
+zotero_key: TJ22JKRG          # 本地 Zotero storage 目录名（便于回查原文；不随库分发）
+
+tiers: [T3]
+tier_primary: T3
+role: "同方向 Elsevier 研究论文：无监督域适应裂缝分割（有独立 Limitations 小节）"
+
+status: extracted            # extracted → 作者确认后可改 confirmed
+access: paywalled             # oa | paywalled
+pdf: null                     # 仓库不存 PDF；本地路径见 zotero_key
+sha256: "89f1c691f1fb20b193af1009a42d7536300503a3ddc3c192476b9751eff7651a"
+retrieved_at: "2026-12-31"
+
+why: >-
+  同一研究组、Elsevier 研究论文体例；把「源域选成路面裂缝数据集」作为迁移方案（跨域借数据），
+  并罕见地设了独立的 Limitations 小节（4.3.7）；适合当「评估套路 / 局限写法 / 表格组织」的近两年样本。
+
+evidence_scope: >-
+  Zotero 全文缓存（.zotero-ft-cache，≈88 KB，覆盖摘要→参考文献）：摘要、正文、图表题注、结论、
+  CRediT/COI/Data availability 均可逐字核；图表版式（是否 booktabs / 加粗最优）无法从纯文本判定 → 标 ◐/✗。
+
+links:
+  landing: "https://doi.org/10.1016/j.eswa.2024.125857"
+
+# 它自己的主张（只放这里供引用/区分；extract 里不存主张，防串台）
+claims:
+  - "把路面裂缝数据集当源域、岩心 CT 当无标签目标域，做多源无监督域适应分割"
+  - "先做风格迁移对齐灰度/噪声分布，再用多源协同学习生成伪标签精修预测"
+  - "注意力增强的 U-Net + 特征层/输出层双域对抗，能提升跨岩性泛化"

@@ -62,15 +62,18 @@ description: >-
 2. 抽取：写 `extract-12d.yaml`（模板 `templates/extract-12d.template.yaml`）。每条要有：
    `id`（Z-xx）、`dim`(1–12)、`pattern_key`（跨篇归一化键，没有就 null）、`technique`、`loc: {sec, quote}`（**5–12 词连续原句，逐字**；结构类观察如「无 Limitations 节」可用 `loc.note` 作结构锚，quote 留空）、`grade`（✓/◐/✗）、`why`、`when_not`。**无锚（quote 与 note 都没有）的条目不入频次、不进规范**。
    **去内容化**：这里只存「怎么写」，不存「它主张什么」；「它主张什么」放 `meta.yaml.claims`。✗ 项不下结论。
-3. 渲染：`python tools/render_extract.py corpus/<corpus>/<id>` → 生成 `extract-12d.md`（人读；**不手改 md**）。
-4. 更新 `corpus/<corpus>/_index.yaml`（status: extracted；若含在 `_sampling-frame` 配额内）。
-5. 不改 `spec`、不改 `paper.yaml`——规范只在 `p-tally` + 作者确认后才动。
-6. 先试点 2 篇（金标准 + 1 篇同 tier）验模板，再批量；不要一次抽 8 篇。
+3. 回核：`python tools/check_quotes.py corpus/<corpus>/<id> --text <原文纯文本>`（Zotero 的 `storage/<KEY>/.zotero-ft-cache` 可直接用）。
+   **FAIL 必须改 quote 或降级，不得带病入库**；词数超 12 只告警。`tools/render_extract.py` 不会替你核。
+4. 渲染：`python tools/render_extract.py corpus/<corpus>/<id>` → 生成 `extract-12d.md`（人读；**不手改 md**）。
+5. 更新 `corpus/<corpus>/_index.yaml`（status: extracted；若含在 `_sampling-frame` 配额内）。
+6. 不改 `spec`、不改 `paper.yaml`——规范只在 `p-tally` + 作者确认后才动。
+7. 先试点 2 篇（金标准 + 1 篇同 tier）验模板，再批量；不要一次抽 8 篇。
 
 ### p-tally
 1. `python tools/tally.py --corpus <corpus>`：重写 `_tiers.md`、显示层级分布、冲突组、已抽数 n。
 2. `n < 8` → **不出 spec**（打印样本不足）；`paper.yaml` 保持 `spec: none`。
 3. `n ≥ 8` → 生成 `specs/<slug>-v1.0.draft.md`（按 `pattern_key` 的 k/N；总 + T1 组 + T2T3 组三行；≥60% 共性 / 30–60% 变体 / T1≥2/3 且总<60% 标「标杆倾向」）。
+   `pattern_key` 以 `pitfall.` 开头的**不按阈值分带**，一律进独立「避坑」带（是要被改掉的共性，不是规范）。
 4. 作者 review 后：把 `specs/<slug>-v1.0.draft.md` 去掉 `.draft` 改名，再手改 `paper.yaml` 的 `spec: <slug>@v1.0`（并写 changelog：哪条从在哪篇看到 → k/N 变化）。**不自动升版**。
 
 ### p-bundle
@@ -115,9 +118,9 @@ description: >-
 ```
 SKILL.md · README.md · README.en.md · QUICKSTART.md · QUICKSTART.en.md
 rules/ledger.yaml · rules/packs/{venue-CG-2026, venue-AGU-2026, domain-digital-rock}.yaml
-corpus/_sampling-frame.yaml · corpus/<venue>/<domain>/{_index.yaml,_tiers.md,<id>/...}
+corpus/_sampling-frame.yaml · corpus/<venue>/<domain>/{_sampling-frame.yaml(可选,优先), _index.yaml,_tiers.md,<id>/...}
 specs/ · templates/ · docs/{DESIGN,PUBLISH}.md
-tools/{bundle,audit_basic,tally,render_extract,check_isolation,selftest}.py
+tools/{bundle,audit_basic,tally,render_extract,check_quotes,check_isolation,selftest}.py
 projects/<p>/{paper.yaml, src(外部), work/{state.md,queue.yaml,style-me.yaml,待核事实.yaml}, reports/}
 ```
 > `tools/selftest.py` 是工具自测（合成 fixture 跑 n≥8 的 spec 分支，20 项断言，不写仓库文件）；不参与语义审计。

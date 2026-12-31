@@ -25,14 +25,14 @@ What it does not do: it never edits your manuscript, never invents data, never j
 | **12-dimension framework** | Title / Abstract / Intro paragraphs / Gap & tension / Contributions / Related work / Method narrative / Experiments / Figures & tables / Language & conclusion / Highlight techniques / Pitfalls |
 | **104-rule ledger** | General 65 (zlab writing-guide + cs-paper-writing + hzwer + figure-guide) · C&G 2026 pack 8 · digital-rock domain pack 30 · AGU pack 1; each with `strength / since / level / evidence / conflict_group` |
 | **Project isolation** | `projects/<p>/paper.yaml` decides what this paper can see; `tools/bundle.py` prints the load manifest (path + sha) — verifiable, not trusted |
-| **Model-paper corpus** | `corpus/<venue>/<domain>/`: `_sampling-frame.yaml` (quota 3+3+2+2) + `_index.yaml` + per-paper `meta.yaml / extract-12d.yaml / extract-12d.md` |
-| **Tiers T1–T5** | T1 landmark / T2 same-journal / T3 recent two years (**counted**); T4 reference work / T5 anti-example (**not counted**). Frequency reports total + T1 group + T2T3 group, and sorts patterns into common / landmark-leaning / optional variant / archive |
+| **Model-paper corpus** | `corpus/<venue>/<domain>/`: `_sampling-frame.yaml` (quota 3+3+2+2; read from the corpus folder first, falling back to the shared `corpus/_sampling-frame.yaml`) + `_index.yaml` + per-paper `meta.yaml / extract-12d.yaml / extract-12d.md`. Two corpora today: `CG/digital-rock-sr` (10 papers, 1 extracted) and `ELSEVIER/digital-rock-ct` (3 papers, 3 extracted) |
+| **Tiers T1–T5** | T1 landmark / T2 same-journal / T3 recent two years (**counted**); T4 reference work / T5 anti-example (**not counted**). Frequency reports total + T1 group + T2T3 group, and sorts patterns into common / landmark-leaning / optional variant / archive — plus a separate **pitfall band** for any `pattern_key` starting with `pitfall.` (never banded by threshold) |
 | **Spec freezing** | `paper.yaml`'s `spec: <slug>@v1.0` is the freeze point; a spec is only drafted at `n ≥ 8`; upgrading must be explicit and carry a changelog |
-| **Evidence anchors** | Every extracted item needs a 5–12 word verbatim `loc.quote` (structural observations may use `loc.note`); no anchor, no frequency |
+| **Evidence anchors** | Every extracted item needs a 5–12 word verbatim `loc.quote` (structural observations may use `loc.note`); no anchor, no frequency. `tools/check_quotes.py` re-checks every quote against the source text (PDF text layer / Zotero full-text cache) so paraphrased quotes cannot slip in |
 | **De-contented extraction** | Extracts store *how it is written*; *what it claims* lives in `meta.yaml.claims` — so a model paper's conclusion is never mistaken for your claim |
 | **Sub-session queue** | `work/queue.yaml`: the main session dispatches batch extraction / per-section audits to sub-sessions; you only talk to the main session |
 | **Single-user light** | 6 `p-` entries, no database, PDFs never stored; auditing works with `spec: none` (ledger + packs only) |
-| **Self-test** | `tools/selftest.py`: 10 synthetic fixture papers exercise the `n≥8` spec branch (banding, denominator discipline, unanchored drop), 20 assertions, writes nothing into the repo |
+| **Self-test** | `tools/selftest.py`: 10 synthetic fixture papers exercise the `n≥8` spec branch (banding, denominator discipline, unanchored drop, pitfall band), 22 assertions, writes nothing into the repo |
 
 ---
 
@@ -61,10 +61,10 @@ As a WorkBuddy / Agent Skill: drop the whole directory into `~/.workbuddy/skills
 | `p-bundle` | Print the load manifest (path + version + sha); the isolation check | read-only |
 | `p-audit` | Audit the manuscript: 12 dimensions + rules + claim–evidence reconciliation + table arithmetic → findings | `reports/`, `work/state.md` |
 | `p-advise` | Section-level advice under the frozen spec + `style-me.yaml` (original → rewrite → rule) | `reports/` |
-| `p-extract` | Ingest a model paper: assign tiers → 12-dimension extraction (quote-anchored) → render md → update index | `corpus/` |
-| `p-tally` | Recompute `_tiers.md`, `k/N` (total / T1 group / T2T3 group), print conflict groups; draft a spec only at `n≥8` | `specs/` (draft) |
+| `p-extract` | Ingest a model paper: assign tiers → 12-dimension extraction (quote-anchored) → `check_quotes` verification → render md → update index | `corpus/` |
+| `p-tally` | Recompute `_tiers.md`, `k/N` (total / T1 group / T2T3 group), print conflict groups; `pitfall.*` goes to its own band; draft a spec only at `n≥8` | `specs/` (draft) |
 
-Scripts: `tools/bundle.py`, `tools/audit_basic.py`, `tools/tally.py`, `tools/render_extract.py`, `tools/check_isolation.py`, `tools/selftest.py`.
+Scripts: `tools/bundle.py`, `tools/audit_basic.py`, `tools/tally.py`, `tools/render_extract.py`, `tools/check_quotes.py`, `tools/check_isolation.py`, `tools/selftest.py`.
 
 ---
 
@@ -83,13 +83,16 @@ paper-reviewer/
 │       ├── venue-AGU-2026.yaml   # AGU (WRR/GRL/JGR) pack
 │       └── domain-digital-rock.yaml
 ├── corpus/
-│   ├── _sampling-frame.yaml
-│   └── CG/digital-rock-sr/
-│       ├── _index.yaml · _tiers.md       # _tiers.md is generated by tally.py
-│       └── zhao2022/{meta.yaml, extract-12d.yaml, extract-12d.md}
+│   ├── _sampling-frame.yaml              # shared sampling frame (or one per corpus)
+│   ├── CG/digital-rock-sr/               # corpus 1: C&G · digital-rock super-resolution (10 papers, 1 extracted)
+│   │   ├── _index.yaml · _tiers.md       # _tiers.md is generated by tally.py
+│   │   └── zhao2022/{meta.yaml, extract-12d.yaml, extract-12d.md}
+│   └── ELSEVIER/digital-rock-ct/         # corpus 2: Elsevier · core-CT segmentation/reconstruction (3 papers, 3 extracted)
+│       ├── _sampling-frame.yaml · _index.yaml · _tiers.md
+│       └── {zhao2025, zhao2026, fan2026}/{meta.yaml, extract-12d.yaml, extract-12d.md}
 ├── specs/                        # build artefacts (written by tally.py; do not hand-edit)
 ├── templates/                    # paper.yaml / extract-12d / report
-├── tools/                        # bundle · audit_basic · tally · render_extract · check_isolation · selftest
+├── tools/                        # bundle · audit_basic · tally · render_extract · check_quotes · check_isolation · selftest
 └── projects/
     ├── _example/                 # minimal example (tracked)
     └── <your-paper>/             # your manuscript (gitignored by default)
@@ -109,9 +112,10 @@ paper-reviewer/
 
 ## Status & known limits
 
-- Validated on: 1 C&G manuscript (`projects/manuscript-A/`, local only) and 1 extracted model paper (Zhao 2022, public-page-level evidence; paywalled parts marked `✗/◐`).
-- Only 1 paper is extracted (`n=1 < 8`), so **no spec has been generated yet**; the example project runs with `spec: none` (ledger + packs only) — a designed path, not a bug.
-- **The `n≥8` spec branch is covered by a synthetic self-test** (`tools/selftest.py`, 20/20 PASS): banding, three-row frequency, T4 excluded from the denominator, unanchored items dropped, same-level conflicts listed. It has **not yet run on the real corpus** — waiting for the 10 PDFs.
+- Validated on: 1 C&G manuscript (`projects/manuscript-A/`, local only) and 4 extracted model papers (`CG/digital-rock-sr` Zhao 2022, public-page-level evidence, paywalled parts marked `✗/◐`; `ELSEVIER/digital-rock-ct` zhao2025 / zhao2026 / fan2026, Zotero full-text cache, all 90 quotes verified verbatim by `check_quotes`).
+- Neither corpus reaches 8 papers yet (`CG` n=1, `ELSEVIER` n=3), so **no spec has been generated**; the example project runs with `spec: none` (ledger + packs only) — a designed path, not a bug.
+- `tally --min-n 3` was exercised on the `ELSEVIER` corpus (temp dir, not committed): 53 `pattern_key`s → 24 common, 4 pitfall (`abstract-no-numbers` 3/3, `typo-or-grammar-slip` 2/3, `claim-superiority-unquantified` 1/3, `copy-paste-residue` 1/3); banding and three-row frequency behave as designed.
+- **The `n≥8` spec branch is still covered only by the synthetic self-test** (`tools/selftest.py`, 22/22 PASS): banding, three-row frequency, T4 excluded from the denominator, unanchored items dropped, same-level conflicts listed, pitfall band isolation — but it has **not yet reached n≥8 on a real corpus**.
 - Rule packs reflect public sources as of 2026-12-31; re-check the journal's current guide before submission (C&G's scope / code policy wording is recent).
 - Single-user by default: no confirmation audit trail, no multi-user permissions; add gates yourself if you need a team.
 

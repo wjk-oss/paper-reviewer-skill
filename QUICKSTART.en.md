@@ -8,8 +8,9 @@
 
 ```bash
 cd paper-reviewer
-python tools/selftest.py                 # spec branch self-test → 20/20 PASS
+python tools/selftest.py                 # spec branch self-test → 22/22 PASS
 python tools/tally.py                    # expect: 10 papers; T1=3 T2=3 T3=2 T4=2; n=1 < 8 → no spec
+python tools/tally.py --corpus ELSEVIER/digital-rock-ct  # second corpus: 3 papers, n=3 < 8 → no spec
 python tools/check_isolation.py --project _example   # PASS
 ```
 
@@ -68,14 +69,22 @@ IDs: `<code>-F01` increase and are never reused; the next audit first goes throu
 
 1. Create `corpus/CG/digital-rock-sr/<id>/` and write `meta.yaml` (tiers required, T1–T5 defined in `corpus/_sampling-frame.yaml`; **no PDFs in the repo**).
 2. Write `extract-12d.yaml` from `templates/extract-12d.template.yaml`: each item needs `loc.quote` (5–12 words verbatim) or a structural anchor `loc.note`.
-3. Render the human-readable view (**do not hand-edit the md**):
+3. Verify the quotes against the source text (PDF-extracted txt, or Zotero's `storage/<KEY>/.zotero-ft-cache`):
+
+```bash
+python tools/check_quotes.py corpus/CG/digital-rock-sr/hou2021 --text <source.txt>
+# any FAIL → fix the quote (or downgrade to loc.note); never commit an unverified quote
+```
+
+4. Render the human-readable view (**do not hand-edit the md**):
 
 ```bash
 python tools/render_extract.py corpus/CG/digital-rock-sr/hou2021
 ```
 
-4. Set the paper's `status` to `extracted` in `_index.yaml`.
-5. Run `python tools/tally.py` → `_tiers.md` is refreshed.
+5. Set the paper's `status` to `extracted` in `_index.yaml`.
+6. Run `python tools/tally.py` → `_tiers.md` is refreshed (`pitfall.*` keys go to their own band).
+7. For another corpus, pass `--corpus`: `python tools/tally.py --corpus ELSEVIER/digital-rock-ct` (its own `_sampling-frame.yaml` takes precedence).
 
 > Pilot on 2 papers (gold standard + one same-tier) before batch-extracting the rest; no spec before `n ≥ 8`.
 

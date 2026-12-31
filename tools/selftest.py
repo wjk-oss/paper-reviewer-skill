@@ -5,7 +5,8 @@
 真实语料只有 1 篇（n=1 < 8），下面三件事在真语料上跑不到，只能靠 fixture 验：
   1) n≥8 时能出 spec 草案（分带 + 三行频次）；
   2) 分带正确：共性 / 标杆倾向 / 可选变体 / 留档；
-  3) 分母纪律：T4 不进分母；无锚（无 quote/note）的条目不入频次。
+  3) 分母纪律：T4 不进分母；无锚（无 quote/note）的条目不入频次；
+  4) pitfall.* 条目只进「避坑」带，不按 k/N 落进其它带。
 
 fixture 建在临时目录，**不写 corpus/、不写 specs/、不改任何仓库文件**。
 
@@ -35,6 +36,7 @@ PLAN = {
     "t2.only": T2,                                                 # 3/8，T1 0/3 → 可选变体（不进标杆倾向）
     "rare.low": ["t1a", "t3b"],                                    # 2/8 → 留档
     "t4.only": T4,                                                 # 仅 T4 → 不该出现
+    "pitfall.abstract-no-numbers": ["t1a", "t2a", "t3a"],          # 3/8；pitfall.* → 只进避坑带，不进变体
 }
 # pattern_key=un.anchored，但 loc 只有 sec、没有 quote/note → 不该出现
 UNANCHORED_KEY = "un.anchored"
@@ -159,6 +161,10 @@ def main():
 
         low = sec(secs, "留档")
         check("留档：rare.low 2/8 在列", "rare.low" in low)
+
+        pit = sec(secs, "避坑")
+        check("避坑：pitfall.abstract-no-numbers 进避坑带", "pitfall.abstract-no-numbers" in pit)
+        check("避坑：pitfall.* 不按阈值落进变体带", "pitfall.abstract-no-numbers" not in variant)
 
         pending = sec(secs, "分歧项")
         resolved = sec(secs, "已由裁决阶梯解决")

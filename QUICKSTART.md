@@ -8,8 +8,9 @@
 
 ```bash
 cd paper-reviewer
-python tools/selftest.py                 # spec 分支自测 → 应 20/20 PASS
+python tools/selftest.py                 # spec 分支自测 → 应 22/22 PASS
 python tools/tally.py                    # 应输出：共 10 篇；T1=3 T2=3 T3=2 T4=2；n=1 < 8 → 不生成 spec
+python tools/tally.py --corpus ELSEVIER/digital-rock-ct  # 第二档：共 3 篇，n=3 < 8 → 不出 spec
 python tools/check_isolation.py --project manuscript-A   # 本地示例：PASS
 ```
 
@@ -68,14 +69,22 @@ python tools/audit_basic.py "D:/path/to/your/main.tex"
 
 1. 在 `corpus/CG/digital-rock-sr/` 下建目录（如 `hou2021/`），写 `meta.yaml`（tiers 必填，T1–T5 定义见 `corpus/_sampling-frame.yaml`；**PDF 不放仓库**）。
 2. 按 `templates/extract-12d.template.yaml` 写 `extract-12d.yaml`：每条要有 `loc.quote`（5–12 词连续原句）或结构锚 `loc.note`。
-3. 生成人读版（**不要手改 md**）：
+3. 回核引文（quote 必须逐字；原文用 PDF 抽出的 txt 或 Zotero 的 `storage/<KEY>/.zotero-ft-cache`）：
+
+```bash
+python tools/check_quotes.py corpus/CG/digital-rock-sr/hou2021 --text <原文纯文本>
+# FAIL 就改 quote（或降级为 loc.note），别带病入库
+```
+
+4. 生成人读版（**不要手改 md**）：
 
 ```bash
 python tools/render_extract.py corpus/CG/digital-rock-sr/hou2021
 ```
 
-4. 把 `_index.yaml` 里该篇 `status` 改成 `extracted`。
-5. 想看层级视图：再跑 `python tools/tally.py` → 更新 `_tiers.md`。
+5. 把 `_index.yaml` 里该篇 `status` 改成 `extracted`。
+6. 想看层级视图：再跑 `python tools/tally.py` → 更新 `_tiers.md`（`pitfall.*` 会单独进避坑带）。
+7. 换一档语料就换 `--corpus`：`python tools/tally.py --corpus ELSEVIER/digital-rock-ct`（采样框优先读该目录的 `_sampling-frame.yaml`）。
 
 > 先抽 2 篇（金标准 + 1 篇同层）验证模板，再批量抽其余；n < 8 时不出规范。
 

@@ -1,0 +1,41 @@
+# 语料库采样框：收谁、为什么收、配额多少
+# 每个语料库一份（放本目录）；tools/tally.py 优先读本文件，没有才回退 corpus/_sampling-frame.yaml。
+# 没有采样框，范文库会退化成「我喜欢的论文集合」。
+
+corpus: ELSEVIER/digital-rock-ct
+venue: ELSEVIER-2026
+domain: digital-rock-ct
+created: "2026-12-31"
+
+purpose: >-
+  为「数字岩心 / 岩心 CT 图像处理（分割、重建、评估），投 Elsevier 系期刊（EAAI / ESWA /
+  Computational Materials Science 等）」的稿件提供行文参照。与 CG/digital-rock-sr 那档分开建：
+  体例同属 Elsevier 研究论文，但题目族（分割/重建 vs 超分）与目标刊不同，**不得混用频次**。
+
+year_window: {from: 2025, to: 2026}
+
+quotas:
+  T3: 3    # 本档定位：近两年现行标准样本，只收 T3；T1/T2 留空
+
+tier_definitions:
+  T1: "标杆：在任一个 12 维上被当作最好范例（领域公认/高被引/评估范式）——进频次"
+  T2: "同刊同题：与目标期刊 + 相邻题材一致，骨架直接可对照——进频次"
+  T3: "近两年：现行标准样本（用来验证规则是否已抬升）——进频次"
+  T4: "工具书：综述/指南/基准，只作规则证据，不学文风——不进频次"
+  T5: "反面教材：只记「别这么写」——不进频次"
+
+inclusion:
+  - "研究主题 = 岩心/岩石 CT 图像的分割、重建或超分；对象是三线（孔隙/裂缝/矿物相）之一"
+  - "Elsevier 系期刊的已发表研究论文（有卷期与页码/文章号），可拿到全文文本以核 quote"
+  - "近两年（2025–2026）优先，用来测「现行标准」"
+
+exclusion:
+  - "预印本（arXiv / SSRN）——可作方法出处，不作行文范本"
+  - "纯背景引文（渗流力学、润湿性、数字岩心综述）——可引用，不作范本"
+  - "与目标稿不共享任何维度（既非同体例、也非同类任务）的论文"
+
+current_state:
+  total: 3
+  effective_for_frequency: 3      # T1+T2+T3
+  extracted: 3                    # 2026-12-31: zhao2025 / zhao2026 / fan2026
+  note: "Zotero 库里数字岩心相关只有这 3 篇（同一课题组、同一 Elsevier 体例）；n=3 < 8 → 只跑频次、不出 spec"

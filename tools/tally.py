@@ -13,6 +13,7 @@
        留档      总 < 30%
      写 specs/<slug>-v1.0.draft.md
   5) 打印冲突组（venue 优先 / 同级待裁决）；同级冲突进 spec 的「分歧项」
+  pitfall.* 开头的不按阈值分带：一律进独立的「避坑」带（是要被改掉的共性，不是规范）
 
 可信度纪律（写死）：
   - 分母只含有效档（T1/T2/T3）；T4/T5 即使抽了也不进频次
@@ -49,14 +50,17 @@ BAND_TITLE = {
     "star": "## 标杆倾向（T1 ≥ 2/3 且 总 < 60%）",
     "variant": "## 可选变体（总 30–60%）",
     "low": "## 留档（总 < 30%）",
+    "pitfall": "## 避坑（`pitfall.*`：多数派也这么干，但别照抄）",
 }
 BAND_INTRO = {
     "common": "多数派写法：按它写不会挨挑；进规范正文。",
     "star": "标杆这么写、但总频次未过半：当**加分项**，不当必须项。",
     "variant": "常见变体：按文体/子方向自选。",
     "low": "低频：只留档，不构成建议。",
+    "pitfall": "pattern_key 以 `pitfall.` 开头的条目：不论 k/N 都单独归此带——它们是**要被改掉**的共性，不是要学的规范。",
 }
-BAND_ORDER = ["common", "star", "variant", "low"]
+BAND_ORDER = ["common", "star", "variant", "low", "pitfall"]
+PITFALL_PREFIX = "pitfall."
 
 
 # ---------------------------------------------------------------- 规则 / 冲突
@@ -179,8 +183,12 @@ def collect_patterns(extracted):
     return rec
 
 
+def is_pitfall(key):
+    return str(key or "").startswith(PITFALL_PREFIX)
+
+
 def classify_band(r, n, n1):
-    """返回 (band, k, ratio, r1, r23)。"""
+    """返回 (band, k, ratio, r1)。"""
     k = len(r["ids"])
     ratio = k / n if n else 0.0
     r1 = len(r["t1"]) / n1 if n1 else None
@@ -193,6 +201,14 @@ def classify_band(r, n, n1):
     else:
         band = "low"
     return band, k, ratio, r1
+
+
+def band_of(key, r, n, n1):
+    """pitfall.* 一律进避坑带（不按阈值分带）；其余走 classify_band。"""
+    if is_pitfall(key):
+        k = len(r["ids"])
+        return "pitfall", k, (k / n if n else 0.0), (len(r["t1"]) / n1 if n1 else None)
+    return classify_band(r, n, n1)
 
 
 def fmt_ratio(k, den):
@@ -212,7 +228,7 @@ def build_spec(slug, n, n1, n23, rec, pending, resolved, date):
     ]
     buckets = defaultdict(list)
     for key, r in rec.items():
-        band, k, ratio, r1 = classify_band(r, n, n1)
+        band, k, ratio, r1 = band_of(key, r, n, n1)
         buckets[band].append((key, k, ratio, r1, r))
     for band in BAND_ORDER:
         rows = sorted(buckets[band], key=lambda x: (-x[1], x[0]))
@@ -282,7 +298,10 @@ def main():
         specs_dir = (ROOT / specs_dir).resolve()
 
     index = load_yaml(corpus_dir / "_index.yaml")
-    frame_path = ROOT / "corpus" / "_sampling-frame.yaml"
+    # 采样框：优先本语料目录里的；没有就回退到共享的 corpus/_sampling-frame.yaml
+    frame_path = corpus_dir / "_sampling-frame.yaml"
+    if not frame_path.exists():
+        frame_path = ROOT / "corpus" / "_sampling-frame.yaml"
     frame = load_yaml(frame_path) if frame_path.exists() else {}
     papers = index.get("papers", [])
 
@@ -307,7 +326,7 @@ def main():
     rec = collect_patterns(extracted)
     print(f"-- 频次（pattern_key，共 {len(rec)} 条；总 / T1 组 / T2+T3 组）--")
     for key, r in sorted(rec.items(), key=lambda kv: (-len(kv[1]["ids"]), kv[0])):
-        band, k, ratio, r1 = classify_band(r, n, n1)
+        band, k, ratio, r1 = band_of(key, r, n, n1)
         print(
             f"  {key:<28} {fmt_ratio(k, n):<18} T1 {fmt_ratio(len(r['t1']), n1):<16} "
             f"T23 {fmt_ratio(len(r['t23']), n23):<16} → {band}"

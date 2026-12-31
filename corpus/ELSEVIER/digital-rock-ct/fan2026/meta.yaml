@@ -1,0 +1,39 @@
+# 单篇元数据 —— tier 的唯一真相在这里（与 _index.yaml 同步）
+id: fan2026
+title: "Dual-domain latent diffusion framework with multi-modal conditioning for controllable porous media reconstruction"
+authors: [Fan S., Li Y., Wang X., Du D.]
+venue: "Computational Materials Science"
+year: 2026
+volume: 272
+article: "114876"
+doi: "10.1016/j.commatsci.2026.114876"
+zotero_key: FUW2P7GJ          # 本地 Zotero storage 目录名（便于回查原文；不随库分发）
+
+tiers: [T3]
+tier_primary: T3
+role: "同方向 Elsevier 研究论文：多孔介质扩散重建（结构-物性单调映射 + 公开代码仓 + 空间隔离缓冲）"
+
+status: extracted
+access: paywalled
+pdf: null
+sha256: "173b755c7748587f24d28f7a4351acffec2a45513afa70bffc6359027999ba05"
+retrieved_at: "2026-12-31"
+
+why: >-
+  三篇里唯一带公开代码仓与数据 DOI 的（Data availability 直接给链接）；数据划分写明
+  「沿 z 轴三段 + 物理隔离带」；实验按「分布一致性 / 条件-物性对应 / 局部形态对齐 / 算力」多角度验收，
+  且做了跨材料再训练的迁移验证。适合作「复现性 / 数据划分 / 结构-物性验证」样本。
+
+evidence_scope: >-
+  Zotero 全文缓存（.zotero-ft-cache，≈95 KB，覆盖摘要→参考文献与附录）：摘要、正文、图表题注、结论、
+  Data availability 均可逐字核；版式（booktabs / 加粗）无法从纯文本判定 → 标 ◐/✗。
+
+links:
+  landing: "https://doi.org/10.1016/j.commatsci.2026.114876"
+  code: "https://github.com/warmyvan/code_upload.git"
+  data: "https://doi.org/10.17612/1dvh-1n64"
+
+claims:
+  - "KL-VAE 把 96³ 体素压到 3×12³ 潜空间，扩散在潜空间做，算力可行"
+  - "空域 UNet + 频域分支并联的 dual-domain 骨干，提升三维长程结构一致性"
+  - "门控跨模态条件（全局孔隙度 + 局部 2D 切片）能产生单调有序的孔隙度-渗透率映射"
