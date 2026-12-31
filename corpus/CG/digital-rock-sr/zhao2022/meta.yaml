@@ -1,0 +1,37 @@
+# 单篇元数据 —— tier 的唯一真相在这里（与 _index.yaml 同步）
+id: zhao2022
+title: "Enhancing resolution of micro-CT images of reservoir rocks using super resolution"
+authors: [Zhao B., Saxena N., Hofmann R., Pradhan C., Hows A.]
+venue: "Computers & Geosciences"
+year: 2023
+online_first: "2022-11-04"
+volume: 170
+article: "105265"
+doi: "10.1016/j.cageo.2022.105265"
+
+tiers: [T2]
+tier_primary: T2
+role: "同刊同题骨架（金标准）"
+
+status: confirmed
+access: paywalled          # oa | paywalled
+pdf: null                  # 仓库不存 PDF；本地有就写相对路径
+sha256: null
+retrieved_at: "2026-12-31"
+
+why: >-
+  C&G 同刊同题，把「数据构造」写成方法学贡献（N 值分组 + 真实配准对）；
+  骨架极简（无 Related Work、无 Limitations）；可用来校准哪些规则是 2026 才抬升的。
+
+evidence_scope: >-
+  公开页可核：标题、Highlights 3 条、摘要全文、引言可见段、章节标题、结论开头、
+  Authorship statement、COI、Research data 栏、GitHub 仓。正文（图数、表数、超参、数值）在付费墙内 → 标 ◐/✗。
+
+links:
+  code: "https://github.com/bochaozhao/Super_resolution"
+  landing: "https://www.sciencedirect.com/science/article/pii/S009830042200214X"
+
+# 它自己的主张（只放在这里供引用/写作时区分；extract 里不存主张，防串台）
+claims:
+  - "用真实配准的 LR–HR 对训练，优于合成下采样图像"
+  - "按喉道尺寸/体素比（N 值）而非体素尺寸来分组训练集"

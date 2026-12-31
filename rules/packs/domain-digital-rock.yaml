@@ -1,0 +1,55 @@
+# 数字岩心 / 岩石 CT·SEM 图像与超分辨率 —— 领域规则包（DR 包）
+# 来源：03_数字岩心领域规则包_v0.1（6 组 38 条中的 I/S/V/C/R 30 条；E 组在 venue pack）
+# 证据等级：A=期刊/标准硬要求；B=领域基准或审稿共识；C=同行惯例。
+# 使用：与 venue pack 一起加载；只判"该写没写、该比没比、该报没报"，不判"实验做得对不对"。
+
+pack: digital-rock
+type: domain
+name: "数字岩心 / 岩石图像 SR"
+description: "数字岩心/岩石 CT·SEM 图像处理与超分辨率期刊稿的领域判据：成像可复现、成对数据与评测口径、物理验证、宣称纪律。"
+applies_when: "domain == digital-rock"
+trigger_keywords: [digital rock, micro-CT, nano-CT, FIB-SEM, pore-scale, 孔隙度, 渗透率, 岩石图像超分辨率]
+notes:
+  - "喉道 ≥10 体素、FOV/有效粒径 >5 来自 Saxena 2018；子样 ≥500 体素来自 2023 会议论文摘要（证据 C/B 之间）"
+  - "C&G 2026 scope/代码政策以官网为准；本包 V1/C1/C4/I4 属 2023→2026 抬升的现行标准，不能拿 Zhao 2022 当反例"
+  - "与 Z-S.8 的冲突：E9（venue）优先，Z-S.8 在 C&G 下默认关闭"
+rules:
+  # ---------- I 成像、样品与可复现 ----------
+  - {id: I1, group: I, evidence_level: B, text: "成像参数最小集：设备/模式、体素尺寸、FOV、管电压/电流、投影数/帧数、源-探测器距离、重建软件、滤波/去噪", strength: hard, since: 2016, level: domain, source: "DZ/T 0441.5 报批稿；NB/T 11044-2022；Bultreys 2016", evidence: "DZ/T 0441.5 记录表字段", conflict_group: null, check: manual, default_on: true}
+  - {id: I2, group: I, evidence_level: B, text: "样品与制备：岩性、井/深度、尺寸、洗油/干燥/抛光/镀膜厚度；成对数据写两模态是否同视场、如何配准", strength: soft, since: 2022, level: domain, source: "NB/T 11044-2022；DZ/T 0441.5", evidence: "标准记录项", conflict_group: null, check: manual, default_on: true}
+  - {id: I3, group: I, evidence_level: B, text: "可分辨性判据：喉道 ≥10 体素（单相渗流）；FOV/有效粒径 >5；孔隙/组分 ≥10 体素；子样边长 ≥500 体素", strength: soft, since: 2018, level: domain, source: "Saxena 2018；Guo 2024", evidence: "AWR 116:127–144", conflict_group: null, check: manual, default_on: true}
+  - {id: I4, group: I, evidence_level: B, text: "分割不确定度必报：方法+阈值/模型；孔隙度写区间不写点值（如 Berea 0.184–0.209）", strength: soft, since: 2026, level: domain, source: "Andrä 2013 Part I", evidence: "C&G 50:25–32；2026 现行标准", conflict_group: null, check: manual, default_on: true}
+  - {id: I5, group: I, evidence_level: B, text: "物性口径：φ 写分割法/阈值；k 写模拟方法（LBM/PNM/FVM）、边界条件、网格；与实验室对比过才可称物理一致", strength: soft, since: 2013, level: domain, source: "Andrä 2013 Part II；Saxena 2017", evidence: "C&G 50:33–43", conflict_group: null, check: manual, default_on: true}
+  - {id: I6, group: I, evidence_level: C, text: "公开数据/代码写名字+版本+链接（如 DeepRock-SR = Digital Rocks Portal project 215）", strength: soft, since: 2021, level: domain, source: "Hou 2021；Wang 2020", evidence: "DOI 可查", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- S 成对数据协议 ----------
+  - {id: S1, group: S, evidence_level: B, text: "成对数据分级：L1 真实配准多尺度对 > L2 物理退化（PSF+噪声+重采样±配准误差） > L3 双三次/双线性下采样；用 L2/L3 须声明与真实 LR 的差距", strength: hard, since: 2022, level: domain, source: "Zhao 2022；Karimpouli & Kadyrov 2022", evidence: "Zhao: artificially down-sampling … is not sufficient", conflict_group: null, check: manual, default_on: true}
+  - {id: S2, group: S, evidence_level: B, text: "退化设置写全：核类型/尺度、噪声分布与强度、是否含配准误差，并给理由", strength: soft, since: 2022, level: domain, source: "Zhao 2022；Wang 2020", evidence: "noise/blur augmentation", conflict_group: null, check: manual, default_on: true}
+  - {id: S3, group: S, evidence_level: B, text: "防泄漏：按样品/体积 group split；同一体积切出的 patch 不得跨 split；同时报样品级与 patch 级数量", strength: soft, since: "n.d.", level: domain, source: "领域通例（审稿常问）", evidence: "本稿待补", conflict_group: null, check: manual, default_on: true}
+  - {id: S4, group: S, evidence_level: B, text: "放大倍数梯度：至少 2× 与 4×（主张更高就加 8×）；报性能随尺度下降曲线与失效点", strength: soft, since: 2022, level: domain, source: "Karimpouli & Kadyrov 2022；Karimpouli 2023", evidence: "尺度差 >~3 不可靠", conflict_group: null, check: manual, default_on: true}
+  - {id: S5, group: S, evidence_level: B, text: "2D ≠ 3D：只在 2D 验证不得宣称 3D 孔壁/连通性收益；2D 切片拼 3D 会在第三方向出伪影", strength: hard, since: 2023, level: domain, source: "Karimpouli et al. 2023", evidence: "Acta Geophysica", conflict_group: null, check: manual, default_on: true}
+  - {id: S6, group: S, evidence_level: B, text: "基线最少：bicubic + 2 个学习型（SRCNN/FSRCNN/EDSR 或 SRGAN/ESRGAN）；同数据、同划分、同指标脚本；注明超参来源", strength: soft, since: 2026, level: domain, source: "Hou 2021；Hamidian 2026；Sadeghi 2026", evidence: "同刊基线配置", conflict_group: null, check: manual, default_on: true}
+  - {id: S7, group: S, evidence_level: B, text: "若贡献是新的成对数据构造：必须做 L1 vs L2 vs L3 三套训练数据对照（同一评测集）", strength: hard, since: 2022, level: domain, source: "由 S1 推出；Zhao 2022 的 2×2 因子对照", evidence: "Zhao: real vs synthetic SLR", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- V 验证与指标 ----------
+  - {id: V1, group: V, evidence_level: B, text: "双轨制：图像指标（PSNR/SSIM，可加 LPIPS/FSIM/GMSD）+ 物理指标（φ、连通性、孔径/喉道分布、两点相关/Minkowski）+ 至少一个输运量（k）", strength: hard, since: 2026, level: domain, source: "Hamidian 2026；Wang 2020；Sadeghi 2026", evidence: "AWR 207:105184; C&G 219:106290", conflict_group: null, check: manual, default_on: true}
+  - {id: V2, group: V, evidence_level: B, text: "图像指标不能单独支撑优越性：其与地质/岩石物理判断相关性差", strength: soft, since: 2022, level: domain, source: "Ahuja 2022", evidence: "TIP 31:3479（弃用 PSNR/SSIM，改孔隙度）", conflict_group: null, check: manual, default_on: true}
+  - {id: V3, group: V, evidence_level: B, text: "一致分割：SR 图与 GT 的物理量对比必须同分割/同阈值", strength: soft, since: 2020, level: domain, source: "Wang 2020", evidence: "WRR 56(1):e2019WR026052", conflict_group: null, check: manual, default_on: true}
+  - {id: V4, group: V, evidence_level: B, text: "不确定度：≥3 个随机种子 mean±std，或 patch 配对检验；无检验不得写 significantly", strength: soft, since: 2026, level: domain, source: "Sadeghi 2026；C-08 / Z-G.5", evidence: "多档噪声设计", conflict_group: null, check: manual, default_on: true}
+  - {id: V5, group: V, evidence_level: B, text: "泛化至少一项：跨岩性、跨噪声（如 5 档 Poisson–Gaussian）或跨仪器", strength: soft, since: 2026, level: domain, source: "Sadeghi 2026；Wang 2020", evidence: "Berea + Indiana limestone", conflict_group: null, check: manual, default_on: true}
+  - {id: V6, group: V, evidence_level: B, text: "一个贡献对应一条消融；必须含去掉新模块/新损失/新数据构造的负样本", strength: hard, since: "n.d.", level: domain, source: "C-HARD2 / H-EA；Hou 2021、Sadeghi 2026", evidence: "对照设计", conflict_group: null, check: manual, default_on: true}
+  - {id: V7, group: V, evidence_level: C, text: "成本：参数量、FLOPs、推理时间/体素、显存、训练硬件与时长", strength: soft, since: "n.d.", level: domain, source: "领域惯例", evidence: "多篇均报 GPU 型号", conflict_group: null, check: manual, default_on: true}
+  - {id: V8, group: V, evidence_level: B, text: "可行性门槛：放大后仍达不到喉道 ≥10 体素，只能称视觉改善，不能称可用于物性计算", strength: soft, since: 2018, level: domain, source: "Saxena 2018 + I3", evidence: "AWR 116:127–144", conflict_group: null, check: manual, default_on: true}
+  - {id: V9, group: V, evidence_level: B, text: "纯视觉对比只算定性证据：无物理量时不得下 realistic texture 结论", strength: soft, since: 2020, level: domain, source: "Wang 2020；本稿 C2", evidence: "SEM 对照 + topology", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- C 宣称与局限 ----------
+  - {id: C1, group: C, evidence_level: B, text: "摘要四要素齐全：岩性/数据、尺度与放大倍数、验证口径、定量增益", strength: hard, since: 2026, level: domain, source: "Hamidian 2026 摘要可作句式样本", evidence: "2026 现行标准（Zhao 2022 为反例）", conflict_group: null, check: manual, default_on: true}
+  - {id: C2, group: C, evidence_level: B, text: "新指标须给定义、与 PSNR/SSIM 的关系、以及对孔壁/粗糙度的效度证据；缺则不能算贡献", strength: hard, since: "n.d.", level: domain, source: "本稿贡献①/②（待核）", evidence: "审稿必问", conflict_group: null, check: manual, default_on: true}
+  - {id: C3, group: C, evidence_level: B, text: "物性结论写相对误差/偏差方向，不写高度接近；渗透率必须注明模拟方法", strength: soft, since: 2026, level: domain, source: "Hamidian 2026", evidence: "AWR 207:105184", conflict_group: null, check: manual, default_on: true}
+  - {id: C4, group: C, evidence_level: B, text: "局限四问：2D vs 3D、尺度外推、合成与实测差距、分割依赖", strength: soft, since: 2026, level: domain, source: "Z-S.7；Karimpouli 2023；Andrä 2013", evidence: "2026 现行标准", conflict_group: null, check: manual, default_on: true}
+  - {id: C5, group: C, evidence_level: C, text: "无损/免重扫的收益要量化（时间、成本、剂量、FOV），否则删", strength: soft, since: "n.d.", level: domain, source: "领域导语惯例", evidence: "本稿摘要末句偏口号", conflict_group: null, check: manual, default_on: true}
+  - {id: C6, group: C, evidence_level: B, text: "只赢 bicubic/SRCNN 不算贡献：必须与最强同类 1–2 篇比，并解释差距来源", strength: soft, since: "n.d.", level: domain, source: "Zhao 2022、Sadeghi 2026 的基线配置", evidence: "同刊基线", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- R 锚点 ----------
+  - {id: R1, group: R, evidence_level: B, text: "Related Work/引言须出现领域锚点：Andrä 2013a/b、Bultreys 2016、Saxena 2017/2018、Blunt 2013", strength: hard, since: 2013, level: domain, source: "领域基准/导论", evidence: "现稿 0 条基准引文", conflict_group: null, check: manual, default_on: true}
+  - {id: R2, group: R, evidence_level: B, text: "同题先例必引且必须区分：Wang 2020、Hou 2021、Zhao 2022、Ahuja 2022、Karimpouli 2022、Hamidian 2026、Sadeghi 2026", strength: hard, since: 2022, level: domain, source: "04_范文推荐", evidence: "DOI 见 corpus index", conflict_group: null, check: manual, default_on: true}

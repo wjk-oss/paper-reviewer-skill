@@ -1,0 +1,120 @@
+# paper-reviewer · 规则台账（通用层）
+#
+# 用途：跨 venue 的通用写作规则（论文体检 / 给建议时的判据）。场景专属规则放在 rules/packs/。
+# 取源：zlab writing-guide（79 条，无 LICENSE，只存编号 + 自写摘要 + 链接，不复制原文）
+#       cs-paper-writing（硬规则 7 条 + 少量量化经验值）
+#       hzwer/WritingAIPaper（MIT，claim-evidence / 实验审计 / 审稿自审）
+#       zlab figure-guide（原文无编号，ZF-* 为本台账自拟）
+#
+# 字段：id / group / text（自写一句话）/ strength(hard|soft) / since（规则年份，"n.d."=原文无日期）
+#       level(venue|domain|ledger) / source / evidence / conflict_group / check(manual|script) / default_on
+# 说明：since 只作“年代提示”；n.d. 表示来源未标日期，不参与“规则抬升”判断。
+
+meta:
+  ledger_version: "0.1"
+  updated: "2026-12-31"
+  licenses:
+    zlab: "无 LICENSE；只存编号+自写摘要，原文链接见 source"
+    cs-paper-writing: "见上游仓库 LICENSE"
+    hzwer/WritingAIPaper: "MIT"
+    figure-guide: "同 zlab，无 LICENSE"
+  severity_rule:
+    p0_when: "合规缺件 / claim-evidence 断裂 / 数字自相矛盾 / 表内算术不符"
+    otherwise: "hard→P1，soft→P2（可按稿件阶段调整，但须在报告里写明）"
+
+rules:
+  # ---------- zlab writing-guide：总体原则 ----------
+  - {id: Z-G.1, group: G, text: "为读者写作；非必要不引入新术语（好论文通常只有一个新术语）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide G.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-G.2, group: G, text: "把最重要的贡献说清楚（2-3 句）；不必在引言末尾列贡献清单，但 abstract 与 intro 要明确、有结构", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide G.2", conflict_group: contribution_list, check: manual, default_on: true}
+  - {id: Z-G.3, group: G, text: "讲一个有矛盾的故事：先把绕不过去的矛盾建立起来，再给方案", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide G.3", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-G.4, group: G, text: "大部分实验要支撑核心贡献，不是有趣但不相关的分析", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide G.4", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-G.5, group: G, text: "不 overclaim；不确定时给限定条件", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide G.5", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- zlab writing-guide：结构 ----------
+  - {id: Z-S.1, group: S, text: "一段一中心，读者能用一句话总结该段", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.2, group: S, text: "段长：单栏约 5-8 行，双栏 ≤14 行；<3 行则并入他段", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.2", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.3, group: S, text: "Abstract 单栏 ≤18 行（越短越好）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.3", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.4, group: S, text: "Introduction 不放方法层细节（数据版本、超参等属于方法）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.4", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.6, group: S, text: "多展示 failure cases（可放附录）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.6", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.7, group: S, text: "明确讨论 limitations", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.7", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.8, group: S, text: "默认 Related Work 放在 Conclusion 前（不是 Introduction 后）——会议偏好；期刊/领域另有惯例时按 venue", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.8", conflict_group: related_work_position, check: manual, default_on: false}
+  - {id: Z-S.9, group: S, text: "Related Work 2-3 段（最多 4 段），按主题用 \\paragraph 分组，不逐篇罗列", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.9", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.10, group: S, text: "Conclusion 必须超越 Abstract（给 implications / 前瞻，不复述）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.10", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.11, group: S, text: "方法/分析小节标题可具体或问句式，别用空泛标签", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.11", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-S.12, group: S, text: "不用 subsubsection；不要只有 1 个 subsection 的 section", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide S.12", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- zlab writing-guide：语言 ----------
+  - {id: Z-L.1, group: L, text: "能删就删：in order to→to；xx is a method that does→xx does", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-L.2, group: L, text: "不用 novel / critical / great 等自夸词", strength: hard, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.2", conflict_group: null, check: script, default_on: true}
+  - {id: Z-L.3, group: L, text: "零语法/拼写错误，含 caption", strength: hard, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.3", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-L.4, group: L, text: "长短句混合；少用 which / that / and / xxing 连排", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.4", conflict_group: null, check: script, default_on: true}
+  - {id: Z-L.5, group: L, text: "没有引用就不要说 commonly assumed / widely believed", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.5", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-L.6, group: L, text: "避免 AI 腔套话（delve / underscore 等）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.6", conflict_group: null, check: script, default_on: true}
+  - {id: Z-L.8, group: L, text: "不用缩写形式（isn't→is not, don't→do not）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.8", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-L.9, group: L, text: "缩写首次出现写全称", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.9", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-L.10, group: L, text: "正确使用 i.e. 与 e.g.（不混用，后跟句点+逗号）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide L.10", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- zlab writing-guide：格式 ----------
+  - {id: Z-F.1, group: F, text: "全文一致：e.g. 写法、破折号、pre-training/pretraining 等", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide F.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-F.2, group: F, text: "少用破折号（--- / --），AI 写的破折号要删", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide F.2", conflict_group: null, check: script, default_on: true}
+  - {id: Z-F.3, group: F, text: "粗体只在必要处；不要整句/整段加粗", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide F.3", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-F.4, group: F, text: "只在句首/标题/专名大写", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide F.4", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-F.6, group: F, text: "用合适精度：81.2% 而不是 81.23%", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide F.6", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- zlab writing-guide：引用 ----------
+  - {id: Z-C.1, group: C, text: "引用要精准：引的必须比未引的更相关", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide C.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-C.2, group: C, text: "逐条核实参考文献真实存在、作者年份正确；不用 LLM 生成的 bib", strength: hard, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide C.2", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-C.3, group: C, text: "参考文献参考值：多数论文 60+，主流方向 90+（非硬性）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide C.3", conflict_group: null, check: script, default_on: false}
+  - {id: Z-C.4, group: C, text: "引用密度健康（不过密也不过疏）", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide C.4", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-C.5, group: C, text: "\\citet（作主语）与 \\citep（不作主语）用对", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide C.5", conflict_group: null, check: script, default_on: true}
+  - {id: Z-C.7, group: C, text: "不要有重复的参考文献条目", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide C.7", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- zlab writing-guide：项目 / 投稿 / 附录 ----------
+  - {id: Z-P.4, group: P, text: "删掉过时文件（旧图、旧 tex/rebuttal），投稿包要干净", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide P.4", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-LLM.1, group: LLM, text: "不要让 LLM 直接改文字；只给最小必要的修改建议，由作者判断", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide LLM.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-LLM.3, group: LLM, text: "投稿前用 coding agent 逐条对照指南检查全文", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide LLM.3", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-SUB.2, group: SUB, text: "系统填的摘要与 PDF 最终版一致，且去掉 LaTeX 命令", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide SUB.2", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-SUB.3, group: SUB, text: "投稿前删掉所有作者批注、LaTeX 注释与无用文件", strength: hard, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide SUB.3", conflict_group: null, check: script, default_on: true}
+  - {id: Z-AP.1, group: AP, text: "附录与正文同标准", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide AP.1", conflict_group: null, check: manual, default_on: true}
+  - {id: Z-AP.4, group: AP, text: "正文提到的附录内容存在，且数字/名称与附录同步", strength: soft, since: "n.d.", level: ledger, source: zlab-writing, evidence: "zlab/writing-guide AP.4", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- cs-paper-writing ----------
+  - {id: C-HARD1, group: HARD, text: "零编造：数字/消融/引文/数据集/基线不臆造，缺就标 TODO", strength: hard, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Non-Negotiable Hard Rules 1", conflict_group: null, check: manual, default_on: true}
+  - {id: C-HARD2, group: HARD, text: "同一 claim 在摘要/引言/方法/实验/结论里强度一致；缺证据就降级", strength: hard, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Hard Rule 2", conflict_group: null, check: manual, default_on: true}
+  - {id: C-HARD3, group: HARD, text: "一段一信息，主题句先给", strength: hard, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Hard Rule 3", conflict_group: null, check: manual, default_on: true}
+  - {id: C-HARD4, group: HARD, text: "术语与符号全文一致（正文/公式/图表/伪代码）", strength: hard, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Hard Rule 4", conflict_group: null, check: manual, default_on: true}
+  - {id: C-HARD5, group: HARD, text: "核心段落少用破折号与句尾分词（, making / enabling / leading to）", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Hard Rule 5", conflict_group: null, check: script, default_on: true}
+  - {id: C-HARD6, group: HARD, text: "Limitations / 实现超参不塞进 Abstract 与 Introduction", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Hard Rule 6", conflict_group: null, check: manual, default_on: true}
+  - {id: C-HARD7, group: HARD, text: "LaTeX 卫生：booktabs、零竖线、表题在上/图题在下、caption 先于 label", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing SKILL.md Hard Rule 7", conflict_group: caption_position, check: script, default_on: true}
+  - {id: C-01, group: C, text: "标题/摘要给出量化结果（headline numbers）", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing 01_title_and_abstract.md", conflict_group: null, check: manual, default_on: true}
+  - {id: C-02-5, group: C, text: "必须有与最接近工作的显式对比", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing 02_introduction.md", conflict_group: null, check: manual, default_on: true}
+  - {id: C-05-CV, group: C, text: "实验须有主结果表 + 协议对齐（backbone/分辨率）+ 效率（FPS/FLOPs/参数量）", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing 05_experiments_and_analysis.md", conflict_group: null, check: manual, default_on: true}
+  - {id: C-STAT-01, group: C, text: "经验值（非硬规）：顶会引言中位 ~610 词、5-7 段、中位 4 个数字，65% 在第 1-2 段给具体案例", strength: soft, since: "n.d.", level: ledger, source: cs-paper-writing, evidence: "cs-paper-writing 统计", conflict_group: null, check: manual, default_on: false}
+
+  # ---------- hzwer / WritingAIPaper (MIT) ----------
+  - {id: H-CEC, group: HZ, text: "claim-evidence：每条断言给证据位置；缺证据则降级并给最小修改", strength: hard, since: "n.d.", level: ledger, source: hzwer-WritingAIPaper, evidence: "hzwer skills/claim-evidence-check", conflict_group: null, check: manual, default_on: true}
+  - {id: H-EA, group: HZ, text: "实验审计：每个数字都能追到产生它的那次评测/那张表", strength: soft, since: "n.d.", level: ledger, source: hzwer-WritingAIPaper, evidence: "hzwer skills/experiment-audit", conflict_group: null, check: manual, default_on: true}
+  - {id: H-APR, group: HZ, text: "投稿前用审稿人视角自审（贡献/清晰/严谨/可复现）", strength: soft, since: "n.d.", level: ledger, source: hzwer-WritingAIPaper, evidence: "hzwer skills/ai-paper-review", conflict_group: null, check: manual, default_on: true}
+
+  # ---------- zlab figure-guide（编号为本台账自拟） ----------
+  - {id: ZF-CAP, group: FIG, text: "重要图表 caption 要写足、写结论；不能只一行半行", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: Caption", conflict_group: caption_position, check: manual, default_on: true}
+  - {id: ZF-TABLE, group: FIG, text: "表格去竖线；每列只加粗最优；数字列等宽、表头居中对齐", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: 表格", conflict_group: null, check: script, default_on: true}
+  - {id: ZF-FONT, group: FIG, text: "图中文字用 Arial/Helvetica，字号接近 caption", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: 字体", conflict_group: null, check: manual, default_on: true}
+  - {id: ZF-DENSITY, group: FIG, text: "避免连续两页无图表；图表穿插有节奏", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: 多样性与节奏", conflict_group: null, check: manual, default_on: true}
+  - {id: ZF-DIST, group: FIG, text: "图表与引用它的文字距离 ≤ 半页；每个图表正文至少引一次", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: 布局", conflict_group: null, check: script, default_on: true}
+  - {id: ZF-PLOT, group: FIG, text: "plot 用 matplotlib；y 轴刻度取整齐数；柱状图矩形；折线加淡网格", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: Plot", conflict_group: null, check: manual, default_on: true}
+  - {id: ZF-COLOR, group: FIG, text: "配色：推荐 #483e8c / #1b76d2 / #dc8969；避免红绿", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: Plot", conflict_group: null, check: manual, default_on: true}
+  - {id: ZF-VECTOR, group: FIG, text: "plot/示意图导出矢量 PDF 并去白边", strength: soft, since: "n.d.", level: ledger, source: zlab-figure-guide, evidence: "figure-guide: 工具与导出", conflict_group: null, check: manual, default_on: true}
+
+# 冲突组：同组规则互斥/冲突时，按裁决阶梯（venue > domain > ledger > style）取最高级；
+# 同级冲突不硬压，标“待裁决”，写进 spec 的“分歧项”并交作者定。
+conflicts:
+  - group: related_work_position
+    rules: [Z-S.8, E9]
+    note: "Z-S.8 主张后置，C&G 惯例前置 §2；venue 规则 E9 优先 → Z-S.8 在 C&G 下默认关闭（并存：并入引言亦可）"
+  - group: caption_position
+    rules: [ZF-CAP, C-HARD7]
+    note: "ZF-CAP 说图表 caption 都放下方；C-HARD7 说表题在上、图题在下。同级 → 待裁决（默认按目标期刊模板）"
+  - group: contribution_list
+    rules: [Z-G.2]
+    note: "单独一条，无同级对手；列为待观察项（C&G 稿可用段落式，也可用编号列表）"

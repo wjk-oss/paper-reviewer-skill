@@ -1,0 +1,23 @@
+# Computers & Geosciences（Elsevier 期刊）2026 版规则包
+# 证据等级：A=作者指南硬要求，B=领域基准/共识，C=惯例。
+# 注：E9 为本台账为冲突裁决增补（03 号源包只有 E1–E8）；E7 属 AGU 系，见 venue-AGU-2026.yaml。
+# 复核提醒：投稿前以 Guide for Authors 当日页面为准（C&G 2026 的 scope / 代码政策文字很新）。
+
+pack: CG-2026
+type: venue
+name: "Computers & Geosciences (Elsevier, CAS 单栏, 作者-年份)"
+description: "Computers & Geosciences 期刊稿件判据：投稿合规、代码仓、scope、Highlights/COI/Data availability、Related Work 惯例。"
+applies_when: "venue == CG-2026"
+trigger_keywords: [Computers & Geosciences, CAS, Elsevier journal, cageo]
+notes:
+  - "scope 与代码政策按 2026 版；不要跨年套用"
+  - "Highlights 85 字符/摘要 300 词来自模板站与第三方汇总，投稿前请官网复核"
+rules:
+  - {id: E1, group: E, evidence_level: A, text: "标题、摘要、引言开头同时讲清：计算上新增什么、地学上新增什么、为何两件都重要", strength: hard, since: 2026, level: venue, source: "C&G Guide for Authors", evidence: "Guide: from the title, abstract, and introduction onward", conflict_group: null, check: manual, default_on: true}
+  - {id: E2, group: E, evidence_level: A, text: "投稿即须有公开代码仓（license、英文 README、依赖与算力、可复现主结果、输入输出说明）；不收 zip 打包，缺则不送审", strength: hard, since: 2022, level: venue, source: "C&G Guide for Authors", evidence: "repository mandatory at submission；Zhao 2022 已有 GitHub 仓", conflict_group: null, check: manual, default_on: true}
+  - {id: E3, group: E, evidence_level: A, text: "不得是成熟方法换块头/换数据集的 routine application，也不是 incremental adaptation", strength: hard, since: 2026, level: venue, source: "C&G Guide for Authors", evidence: "Guide: scope / desk-reject 类", conflict_group: null, check: manual, default_on: true}
+  - {id: E4, group: E, evidence_level: A, text: "投稿包含 Highlights（3–5 条，每条 ≤85 字符含空格）、graphical abstract、CRediT、COI、Data availability（+Code availability）；摘要 ≤300 词、非结构式、作者-年份引用", strength: hard, since: 2026, level: venue, source: "C&G 模板说明页 + Elsevier 通行规则", evidence: "第三方模板汇总，待官网复核", conflict_group: null, check: manual, default_on: true}
+  - {id: E5, group: E, evidence_level: A, text: "Data/Code availability 不能只写可向作者索取；须给公开库/DOI，或说明不可共享的正当理由", strength: hard, since: 2026, level: venue, source: "C&G Guide for Authors", evidence: "Guide: reproducibility 条款", conflict_group: null, check: manual, default_on: true}
+  - {id: E6, group: E, evidence_level: B, text: "Cover letter 单独回答为什么是 C&G：计算贡献一句 + 地学贡献一句", strength: soft, since: 2026, level: venue, source: "C&G Guide for Authors", evidence: "Guide: 定位段 + companion journal 说明", conflict_group: null, check: manual, default_on: true}
+  - {id: E8, group: E, evidence_level: B, text: "偏应用/软件实现、方法新颖度不足的稿改投 Applied Computing & Geosciences，别硬投 C&G", strength: soft, since: 2026, level: venue, source: "C&G Guide for Authors", evidence: "Guide: routine application → companion journal", conflict_group: null, check: manual, default_on: true}
+  - {id: E9, group: E, evidence_level: C, text: "Related Work 期刊惯例：常规前置 §2；若并入引言（不设 RW 节），综述控制在 ~300 词以内", strength: soft, since: 2022, level: venue, source: "C&G 惯例（现稿 / Zhao 2022）", evidence: "Zhao 2022 无 RW 节；本台账增补", conflict_group: related_work_position, check: manual, default_on: true}

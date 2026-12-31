@@ -1,0 +1,26 @@
+# ---- 本地项目（默认不入库，只保留 _example 作为模板）----
+projects/*
+!projects/_example/
+
+# ---- 版权 / 大文件 ----
+*.pdf
+refs/
+**/refs/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ---- 草稿 / 备份 ----
+corpus/**/*.draft.*
+*.bak
+*.tmp
+
+# ---- OS / 编辑器 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

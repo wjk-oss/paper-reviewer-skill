@@ -1,0 +1,16 @@
+paper: example
+code: EX
+
+venue: CG-2026
+domain: digital-rock
+corpus: CG/digital-rock-sr
+
+spec: none
+rules_lock: "2026-12-31"
+
+src: src/main.tex          # 示例：你自己的稿子主文件（相对本目录或绝对路径）
+zh: null                   # 可选：中文版路径
+
+exceptions:
+  exclude_papers: []
+  rules_off: []

@@ -1,0 +1,11 @@
+# AGU 系期刊（WRR / GRL / JGR）2026 版规则包（只收 E7）
+# 若稿件改投 AGU，把 paper.yaml 的 venue 改为 AGU-2026（或新增对应 pack）。
+
+pack: AGU-2026
+type: venue
+name: "AGU journals (WRR / GRL / JGR)"
+description: "AGU 系期刊的格式判据：Key Points、摘要长度、Open Research 声明。"
+applies_when: "venue == AGU-2026"
+trigger_keywords: [Water Resources Research, WRR, GRL, JGR, AGU]
+rules:
+  - {id: E7, group: E, evidence_level: A, text: "Key Points ≤3 条、每条 ≤140 字符、无缩写；摘要 ≤250 词（GRL 150）；必须有 Open Research / 数据可用性声明", strength: hard, since: 2026, level: venue, source: "AGU 稿件模板与 Data Policy", evidence: "quarto-journals/agu template", conflict_group: null, check: manual, default_on: true}

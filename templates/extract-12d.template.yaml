@@ -1,0 +1,20 @@
+# 12 维抽取模板（复制为 corpus/<venue>/<domain>/<id>/extract-12d.yaml）
+# 规则：只存“怎么写”（技法 / 句序 / 证据位置 / 等级）；它主张什么放 meta.yaml 的 claims。
+# 每条必须有锚：loc.quote（5–12 词连续原句）+ sec；结构类观察（无此节）用 loc.note 作结构锚；无锚不入频次。
+# dim: 1 标题｜2 摘要｜3 引言｜4 缺口/矛盾｜5 贡献｜6 相关工作｜7 方法｜8 实验｜9 图表｜10 语言/结论｜11 亮点技法｜12 避坑
+
+paper: <id>
+schema: extract-12d/v0.1
+extracted_at: "YYYY-MM-DD"
+extractor: paper-reviewer
+evidence_scope: "abstract / intro / headings / conclusions（写明能核到哪）"
+
+items:
+  - id: Z-01
+    dim: 3
+    pattern_key: intro.not-x-but-y     # 跨篇归一化键；没有就 null
+    technique: "一句话：这是什么技法"
+    loc: {sec: "intro", quote: "5-12 word verbatim quote from the paper"}
+    grade: "✓"                          # ✓ 有原句 / ◐ 摘要级推断 / ✗ 未核
+    why: "为什么有效"
+    when_not: "什么时候别用"
