@@ -3,7 +3,9 @@
 > 给「把这个仓库开源发布」用的一页纸：Description 文案、Topics、发布前检查、git 命令。
 > 日期：2026-12-31 ｜ 仓库名：`paper-reviewer-skill`（本地目录仍叫 `paper-reviewer`，不影响使用）
 >
-> **状态**：已发布 → https://github.com/wjk-oss/paper-reviewer-skill （`main` 分支；远端初始 README 提交保留为历史父提交）
+> **状态**：已发布 → https://github.com/wjk-oss/paper-reviewer-skill （`main` 分支；远端初始 README 提交 `da621a0` 保留为父提交，内容提交 `a6d4442`）
+>
+> **注意**：远端仓库是 **SHA-256 对象格式**（GitHub 建库时的新选项，本机 `git 2.55` 支持）。老版本 git（< 2.29）clone/fetch 会报 `mismatched algorithms: client sha1; server sha256`——换新 git 或在 GitHub 上重建为 SHA-1 仓库。
 
 ---
 
@@ -46,12 +48,12 @@ cli
 
 ## 3 发布前检查清单（Checklist）
 
-- [ ] **LICENSE 署名**：把 `LICENSE` 里的 `paper-reviewer contributors` 换成你的名字或 GitHub handle。
-- [ ] **README 里的占位**：`git clone <your-repo-url>` 两处（README.md / README.en.md）替换为真实 URL（已替换为 `https://github.com/wjk-oss/paper-reviewer-skill.git`）。
-- [ ] **不入库的东西**：`git status` 确认 `projects/manuscript-A/`、`*.pdf`、`**/refs/`、`__pycache__/` 未被跟踪（`.gitignore` 已覆盖，但要眼过一遍）。
+- [x] **LICENSE 署名**：把 `LICENSE` 里的 `paper-reviewer contributors` 换成你的名字或 GitHub handle。
+- [x] **README 里的占位**：`git clone <your-repo-url>` 两处（README.md / README.en.md）替换为真实 URL（已替换为 `https://github.com/wjk-oss/paper-reviewer-skill.git`）。
+- [x] **不入库的东西**：`git status` 确认 `projects/manuscript-A/`、`*.pdf`、`**/refs/`、`__pycache__/` 未被跟踪（`.gitignore` 已覆盖，但要眼过一遍）。
 - [ ] **版权合规**：`rules/` 中来自 zlab writing-guide / figure-guide 的条目只保留「编号 + 自写摘要 + 链接」，没有整段复制原文（zlab 无 LICENSE）。
 - [ ] **稿件隐私**：确认没有把本地绝对路径以外的个人/合作者信息带进规则或语料（`D:/work_spase/...` 在 `projects/` 里，已被 gitignore）。
-- [ ] **自测通过**：`python tools/selftest.py` → 20/20 PASS；`python tools/tally.py` 输出符合 README「当前状态」。
+- [x] **自测通过**：`python tools/selftest.py` → 20/20 PASS；`python tools/tally.py` 输出符合 README「当前状态」。
 
 ---
 
